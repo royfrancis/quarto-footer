@@ -1,0 +1,374 @@
+/* quarto-footer: theme-aware via Bootstrap CSS variables; dark mode via body.quarto-dark */
+
+.quarto-footer {
+  /* Not --bs-tertiary-bg: Quarto's dark stylesheet leaves it light, so derive the default from the body colors */
+  --ft-bg-default: var(--bs-body-bg, #f8f9fa);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: var(--ft-bg, var(--ft-bg-default));
+  color: var(--ft-color, var(--bs-body-color));
+  border-top: var(--ft-bt-w, 0) var(--ft-bt-s, solid) var(--ft-bt-c, var(--bs-border-color, #dee2e6));
+}
+
+@supports (color: color-mix(in srgb, red 5%, blue)) {
+  .quarto-footer {
+    --ft-bg-default: color-mix(in srgb, var(--bs-body-color, #212529) 5%, var(--bs-body-bg, #fff));
+  }
+}
+
+body.quarto-dark .quarto-footer {
+  background: var(--ft-bg-dark, var(--ft-bg, var(--ft-bg-default)));
+  color: var(--ft-color-dark, var(--ft-color, var(--bs-body-color)));
+  border-top-color: var(--ft-bt-c-dark, var(--ft-bt-c, var(--bs-border-color, #495057)));
+}
+
+/* ---- Bottom of the window on short pages, below the content on long ones ---- */
+
+@media screen {
+  /* Pages without #quarto-content. 1rem is the default margin of the page */
+  body:not(.quarto-dashboard):has(> .quarto-footer) {
+    display: flow-root;
+    min-height: calc(100vh - 1rem);
+    min-height: calc(100dvh - 1rem);
+  }
+
+  .quarto-footer {
+    position: sticky;
+    top: 100vh;
+  }
+
+  /* Pages with #quarto-content, which fills the space above the footer, so that sidebars do too */
+  body:not(.quarto-dashboard):has(> #quarto-content ~ .quarto-footer) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  #quarto-content ~ .quarto-footer {
+    position: relative;
+    top: auto;
+  }
+
+  /* A script of Quarto makes the content as high as the window, which would move the footer out of it */
+  body:has(> .quarto-footer) > #quarto-content {
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 0 !important;
+  }
+}
+
+/* On phones, Quarto makes the content of dashboards as high as the window */
+@media screen and (max-width: 575.98px) {
+  body.quarto-dashboard:has(> .quarto-footer) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  body.quarto-dashboard:has(> .quarto-footer) > .page-layout-custom {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+}
+
+/* ---- Cover image and overlay ---- */
+.quarto-footer-cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.quarto-footer-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ft-overlay);
+}
+
+body.quarto-dark .quarto-footer-overlay {
+  background: var(--ft-overlay-dark, var(--ft-overlay));
+}
+
+/* ---- Light / dark image variants ---- */
+.quarto-footer .quarto-footer-dark-only,
+body.quarto-dark .quarto-footer .quarto-footer-light-only {
+  display: none;
+}
+
+body.quarto-dark .quarto-footer .quarto-footer-dark-only {
+  display: revert;
+}
+
+/* ---- Rows ---- */
+.quarto-footer-band {
+  padding-inline: 1rem;
+  background: var(--ftr-bg);
+  color: var(--ftr-color, inherit);
+}
+
+body.quarto-dark .quarto-footer-band {
+  background: var(--ftr-bg-dark, var(--ftr-bg));
+  color: var(--ftr-color-dark, var(--ftr-color, inherit));
+}
+
+.quarto-footer-inner {
+  max-width: var(--ft-max, 1140px);
+  margin-inline: auto;
+  padding: var(--ftr-padding, 2.5rem 0);
+  border-top: var(--ftr-bt-w, 0) var(--ftr-bt-s, solid) var(--ftr-bt-c, var(--bs-border-color, #dee2e6));
+  border-bottom: var(--ftr-bb-w, 0) var(--ftr-bb-s, solid) var(--ftr-bb-c, var(--bs-border-color, #dee2e6));
+}
+
+body.quarto-dark .quarto-footer-inner {
+  border-top-color: var(--ftr-bt-c-dark, var(--ftr-bt-c, var(--bs-border-color, #495057)));
+  border-bottom-color: var(--ftr-bb-c-dark, var(--ftr-bb-c, var(--bs-border-color, #495057)));
+}
+
+.quarto-footer.quarto-footer-fluid .quarto-footer-inner {
+  max-width: none;
+}
+
+.quarto-footer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ftr-gap, 2rem);
+  align-items: var(--ftr-valign, start);
+}
+
+/* Responsive: 1 column on small screens, 2 on medium, configured widths from the breakpoint up */
+@media (min-width: 576px) {
+  .quarto-footer-row {
+    grid-template-columns: var(--ftr-cols-md);
+  }
+}
+
+@media (min-width: 576px) {
+  .quarto-footer-bp-sm .quarto-footer-row { grid-template-columns: var(--ftr-cols); }
+}
+@media (min-width: 768px) {
+  .quarto-footer-bp-md .quarto-footer-row { grid-template-columns: var(--ftr-cols); }
+}
+@media (min-width: 992px) {
+  .quarto-footer-bp-lg .quarto-footer-row { grid-template-columns: var(--ftr-cols); }
+}
+@media (min-width: 1200px) {
+  .quarto-footer-bp-xl .quarto-footer-row { grid-template-columns: var(--ftr-cols); }
+}
+
+/* ---- Custom HTML ---- */
+.quarto-footer-custom {
+  position: relative;
+  min-width: 0;
+}
+
+/* Optional helper for custom HTML that should align with the rows */
+.quarto-footer-container {
+  max-width: var(--ft-max, 1140px);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.quarto-footer.quarto-footer-fluid .quarto-footer-container {
+  max-width: none;
+}
+
+/* ---- Columns ---- */
+.quarto-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.quarto-footer-align-left { text-align: left; --ft-justify: flex-start; }
+.quarto-footer-align-center { text-align: center; --ft-justify: center; }
+.quarto-footer-align-right { text-align: right; --ft-justify: flex-end; }
+
+/* ---- Content blocks ---- */
+.quarto-footer-brandrow {
+  display: flex;
+  align-items: center;
+  justify-content: var(--ft-justify, flex-start);
+}
+
+.quarto-footer-brandlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.quarto-footer-brandrow:not(:has(a)) {
+  gap: 0.75rem;
+}
+
+.quarto-footer-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 3.5rem;
+}
+
+.quarto-footer-brand {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.quarto-footer-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.quarto-footer-text > :last-child {
+  margin-bottom: 0;
+}
+
+.quarto-footer-text > :first-child {
+  margin-top: 0;
+}
+
+.quarto-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quarto-footer-links.quarto-footer-inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: var(--ft-justify, flex-start);
+}
+
+.quarto-footer-links li {
+  margin: 0;
+}
+
+.quarto-footer-band a {
+  color: var(--ftr-link, var(--ft-link, inherit));
+}
+
+body.quarto-dark .quarto-footer-band a {
+  color: var(--ftr-link-dark, var(--ftr-link, var(--ft-link-dark, var(--ft-link, inherit))));
+}
+
+.quarto-footer-link,
+.quarto-footer-socials a,
+.quarto-footer-badge {
+  text-decoration: none;
+}
+
+.quarto-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.quarto-footer-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.quarto-footer-link-img {
+  height: 1.25rem;
+  width: auto;
+}
+
+.quarto-footer-pill {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--bs-success, #198754) 20%, transparent);
+}
+
+.quarto-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: var(--ft-justify, flex-start);
+}
+
+.quarto-footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.5rem;
+  background: var(--bs-body-bg, transparent);
+}
+
+.quarto-footer-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+
+.quarto-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  justify-content: var(--ft-justify, flex-start);
+}
+
+.quarto-footer-socials li {
+  margin: 0;
+}
+
+.quarto-footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.quarto-footer-socials a:hover {
+  opacity: 1;
+}
+
+.quarto-footer-social-img {
+  height: 1.25rem;
+  width: auto;
+}
+
+.quarto-footer-socials.quarto-footer-style-circle a,
+.quarto-footer-socials.quarto-footer-style-square a {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1.5px solid currentColor;
+}
+
+.quarto-footer-socials.quarto-footer-style-circle a { border-radius: 50%; }
+.quarto-footer-socials.quarto-footer-style-square a { border-radius: 0.4rem; }
+
+@media print {
+  .quarto-footer-cover,
+  .quarto-footer-overlay { display: none; }
+}
