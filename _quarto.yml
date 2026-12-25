@@ -1,0 +1,75 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - usage.qmd
+    - playground.qmd
+    - test.qmd
+    - changelog.md
+  resources:
+    - img
+
+website:
+  title: quarto-footer
+  site-url: "https://royfrancis.github.io/quarto-footer/"
+  description: "A Quarto extension to add a footer with rows and columns to HTML documents and websites"
+  navbar:
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: usage.qmd
+        text: Usage
+        aria-label: Usage
+      - href: playground.qmd
+        text: Playground
+        aria-label: Playground
+      - href: test.qmd
+        text: Test
+        aria-label: Test
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-footer
+
+filters:
+  - footer
+
+page:
+  footer:
+    border-top: { width: 3, color: "var(--bs-primary)" }
+    row-1:
+      widths: "3 1 1 1"
+      column-1:
+        brand: quarto-footer
+        text: Add a footer with rows and columns to Quarto websites
+        socials:
+          - { icon: github, href: "https://github.com/royfrancis/quarto-footer", label: GitHub }
+      column-2:
+        title: Docs
+        links:
+          - { text: Usage, href: usage.qmd }
+          - { text: Playground, href: playground.qmd }
+          - { text: Versions, href: changelog.md }
+      column-3:
+        title: Examples
+        links:
+          - { text: Company, href: "tests/09-company/index.html" }
+          - { text: Newsletter, href: "tests/08-newsletter/index.html" }
+          - { text: All tests, href: test.qmd }
+      column-4:
+        title: Project
+        links:
+          - { text: Source, href: "https://github.com/royfrancis/quarto-footer" }
+          - { text: Issues, href: "https://github.com/royfrancis/quarto-footer/issues" }
+    row-2:
+      padding: 1.25rem 0
+      border-top: 1
+      column-1:
+        text: "{{< current_year >}} Roy Francis • [MIT License](https://choosealicense.com/licenses/mit/)"
+      column-2:
+        align: right
+        text: "Published with [Quarto](https://quarto.org/) {{< version >}}"

@@ -1,0 +1,61 @@
+---
+title: quarto-footer
+subtitle: "Add a footer with rows and columns to Quarto websites"
+format: html
+---
+
+![](preview.webp){fig-alt="A footer with a logo, a text, social icons and three columns of links"}
+
+The footer of this website is made with the extension too.
+
+## Features
+
+- Any number of rows and columns, with equal or custom widths
+- Logo, brand, title, text, links, badges and social icons
+- At the bottom of the window on short pages, and below the content on long ones
+- Fewer columns side by side on narrow screens
+- Follows the theme, and the light and dark switch
+- Colors, borders and an image behind the footer
+- Custom HTML and shortcodes anywhere in the footer
+- One footer for a whole website, and other footers or none on single pages
+
+## Install
+
+- Requires Quarto >= 1.4.0
+- In the root of the Quarto project, run in the terminal:
+
+```bash
+quarto add royfrancis/quarto-footer
+```
+
+This installs the extension in the `_extensions` folder.
+
+## Usage
+
+Add the filter and the footer to `_quarto.yml`:
+
+```yaml
+filters:
+  - footer
+
+page:
+  footer:
+    row-1:
+      widths: "2 1"
+      column-1:
+        brand: My Project
+        text: A short description
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+      column-2:
+        title: Links
+        links:
+          - { text: Docs, href: docs.qmd }
+          - { text: Blog, href: blog.qmd }
+    row-2:
+      border-top: 1
+      column-1:
+        text: "© 2027 My Project"
+```
+
+See [Usage](usage.qmd) for all options, and the [playground](playground.qmd) to try them.

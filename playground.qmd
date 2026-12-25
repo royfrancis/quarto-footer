@@ -1,0 +1,335 @@
+---
+title: Playground
+subtitle: Try out the extension options interactively
+format:
+  html:
+    page-layout: full
+    toc: false
+---
+
+```{=html}
+<style>
+  .pg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .pg-controls,
+  .pg-output {
+    min-width: 0;
+  }
+
+  .quarto-dark .pg-controls {
+    color-scheme: dark;
+  }
+
+  .pg-grid pre {
+    max-height: 30rem;
+    overflow: auto;
+  }
+
+  .pg-colors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .pg-colors .form-control {
+    width: 100%;
+  }
+
+  /* The border shows the size of the screen */
+  #pg-preview {
+    overflow: hidden;
+    margin-inline: auto;
+    border: 1px solid var(--bs-border-color);
+  }
+
+  #pg-frame {
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+  }
+
+  /* The default lines are almost the same color as the page */
+  #pg-form .form-range::-webkit-slider-runnable-track { background-color: var(--bs-border-color); }
+  #pg-form .form-range::-moz-range-track { background-color: var(--bs-border-color); }
+
+  @media (min-width: 992px) {
+    .pg-grid {
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    /* Stays below the navbar and scrolls on its own */
+    .pg-controls {
+      position: sticky;
+      top: 4.75rem;
+      align-self: start;
+      max-height: calc(100vh - 5.5rem);
+      /* Room for the scrollbar and the outline of the selected input */
+      margin-left: -0.25rem;
+      padding: 0 0.5rem 0.25rem 0.25rem;
+      overflow: auto;
+    }
+  }
+</style>
+
+<div class="pg-grid">
+  <form class="pg-controls" id="pg-form">
+    <label class="form-label" for="pg-screen">Screen width of the preview</label>
+    <select class="form-select form-select-sm mb-3" id="pg-screen" name="screen">
+      <option value="1280">1280 pixels (computer)</option>
+      <option value="820">820 pixels (tablet)</option>
+      <option value="390">390 pixels (phone)</option>
+    </select>
+    <label class="form-label" for="pg-columns">Columns: <output for="pg-columns"></output></label>
+    <input class="form-range mb-2" id="pg-columns" name="columns" type="range" min="1" max="4" value="4">
+    <label class="form-label" for="pg-widths">widths, one for each column</label>
+    <input class="form-control form-control-sm mb-3" id="pg-widths" name="widths" type="text" value="2 1 1 1" placeholder="equal" autocomplete="off" spellcheck="false">
+    <label class="form-label" for="pg-align">align</label>
+    <select class="form-select form-select-sm mb-3" id="pg-align" name="align">
+      <option>left</option>
+      <option>center</option>
+      <option>right</option>
+    </select>
+    <label class="form-label" for="pg-breakpoint">breakpoint</label>
+    <select class="form-select form-select-sm mb-3" id="pg-breakpoint" name="breakpoint">
+      <option>sm</option>
+      <option>md</option>
+      <option selected>lg</option>
+      <option>xl</option>
+    </select>
+    <label class="form-label" for="pg-container">container</label>
+    <select class="form-select form-select-sm mb-3" id="pg-container" name="container">
+      <option>fixed</option>
+      <option>fluid</option>
+    </select>
+    <label class="form-label" for="pg-links">links-layout</label>
+    <select class="form-select form-select-sm mb-3" id="pg-links" name="links-layout">
+      <option>stacked</option>
+      <option>inline</option>
+    </select>
+    <label class="form-label" for="pg-socials">socials-style</label>
+    <select class="form-select form-select-sm mb-3" id="pg-socials" name="socials-style">
+      <option>plain</option>
+      <option>circle</option>
+      <option>square</option>
+    </select>
+    <label class="form-label" for="pg-border">border-top: <output for="pg-border"></output></label>
+    <input class="form-range mb-2" id="pg-border" name="border" type="range" min="0" max="12" value="0">
+    <div class="form-check">
+      <input class="form-check-input" id="pg-own" name="own" type="checkbox">
+      <label class="form-check-label" for="pg-own">Own colors</label>
+    </div>
+    <div class="pg-colors mb-2" id="pg-own-fields" hidden>
+      <div><label class="form-label small" for="pg-background">background</label>
+        <input class="form-control form-control-sm form-control-color" id="pg-background" name="background" type="color" value="#134e4a"></div>
+      <div><label class="form-label small" for="pg-color">color</label>
+        <input class="form-control form-control-sm form-control-color" id="pg-color" name="color" type="color" value="#ffffff"></div>
+      <div><label class="form-label small" for="pg-link">link-color</label>
+        <input class="form-control form-control-sm form-control-color" id="pg-link" name="link-color" type="color" value="#99f6e4"></div>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" id="pg-image" name="image" type="checkbox">
+      <label class="form-check-label" for="pg-image">image</label>
+    </div>
+    <div id="pg-image-fields" class="mt-2" hidden>
+      <label class="form-label" for="pg-overlay">image-overlay: <output for="pg-overlay"></output></label>
+      <input class="form-range" id="pg-overlay" name="overlay" type="range" min="0" max="90" step="10" value="50">
+    </div>
+  </form>
+  <div class="pg-output">
+    <div id="pg-preview"><iframe id="pg-frame" title="Preview of the footer"></iframe></div>
+    <h2 class="fs-5 mt-4">YAML</h2>
+    <pre><code id="pg-yaml"></code></pre>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("pg-form");
+  const fields = form.elements;
+  const box = document.getElementById("pg-preview");
+  const frame = document.getElementById("pg-frame");
+
+  const link = (text, extra = {}) => ({ text, ...extra, href: "https://example.com" });
+  const columns = [
+    {
+      image: { src: "img/logo.svg", dark: "img/logo-dark.svg", alt: "Logo" },
+      brand: "My Project",
+      text: "A short description of the project",
+      socials: ["github", "youtube", "rss"].map((icon) => ({ icon, href: "https://example.com", label: icon }))
+    },
+    { title: "Product", links: [link("Features", { badge: "New" }), link("Pricing"), link("Roadmap")] },
+    { title: "Help", links: [link("Documentation", { icon: "book" }), link("Contact", { icon: "envelope" })] },
+    { title: "About", links: [link("Team"), link("Blog")] }
+  ];
+
+  const escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const style = (vars) => {
+    const text = Object.entries(vars).filter(([, value]) => value).map(([name, value]) => `${name}:${value};`).join("");
+    return text ? ` style="${escape(text)}"` : "";
+  };
+  const icon = (name) => name ? `<i class="quarto-footer-icon bi bi-${name}" aria-hidden="true"></i>` : "";
+
+  // The same values as the extension allows
+  const readWidths = () => fields.widths.value.trim().split(/\s+/).filter((width) => /^[\w.%()+*/,-]+$/.test(width));
+
+  function track(width) {
+    if (!width) return "minmax(0,1fr)";
+    if (width === "auto") return "auto";
+    return `minmax(0,${/^\d+\.?\d*$/.test(width) ? `${width}fr` : width})`;
+  }
+
+  function readOptions() {
+    const options = {};
+    if (fields.own.checked) for (const name of ["background", "color", "link-color"]) options[name] = fields[name].value;
+    if (+fields.border.value) options["border-top"] = fields.border.value;
+    if (fields.image.checked) {
+      options.image = { light: "img/cover-light.webp", dark: "img/cover-dark.jpg" };
+      const opacity = fields.overlay.value / 100;
+      if (opacity) options["image-overlay"] = { light: `rgba(255,255,255,${opacity})`, dark: `rgba(0,0,0,${opacity})` };
+    }
+    if (fields.breakpoint.value !== "lg") options.breakpoint = fields.breakpoint.value;
+    if (fields.container.value !== "fixed") options.container = fields.container.value;
+    return options;
+  }
+
+  function columnHtml(column) {
+    const parts = [];
+    if (column.brand) {
+      const image = (src, mode) => `<img class="quarto-footer-logo quarto-footer-${mode}-only" src="${src}" alt="${column.image.alt}" loading="lazy">`;
+      parts.push(`<div class="quarto-footer-brandrow">${image(column.image.src, "light")}${image(column.image.dark, "dark")}<div class="quarto-footer-brand">${column.brand}</div></div>`);
+    }
+    if (column.title) parts.push(`<div class="quarto-footer-title" role="heading" aria-level="2">${column.title}</div>`);
+    if (column.text) parts.push(`<div class="quarto-footer-text">${column.text}</div>`);
+    if (column.links) {
+      const items = column.links.map((item) => `<li><a class="quarto-footer-link" href="${item.href}">${icon(item.icon)}` +
+        `<span class="quarto-footer-link-text">${item.text}</span>` +
+        `${item.badge ? `<span class="quarto-footer-pill">${item.badge}</span>` : ""}</a></li>`);
+      const inline = fields["links-layout"].value === "inline" ? " quarto-footer-inline" : "";
+      parts.push(`<nav aria-label="${column.title}"><ul class="quarto-footer-links${inline}">${items.join("")}</ul></nav>`);
+    }
+    if (column.socials) {
+      const items = column.socials.map((item) => `<li><a href="${item.href}" aria-label="${item.label}" title="${item.label}">${icon(item.icon)}</a></li>`);
+      const shape = fields["socials-style"].value;
+      parts.push(`<ul class="quarto-footer-socials${shape === "plain" ? "" : ` quarto-footer-style-${shape}`}">${items.join("")}</ul>`);
+    }
+    return `<div class="quarto-footer-col">${parts.join("")}</div>`;
+  }
+
+  function rowHtml(items, widths, inner, align) {
+    const grid = {
+      "--ftr-cols": items.map((item, i) => track(widths[i])).join(" "),
+      "--ftr-cols-md": `repeat(${Math.min(items.length, 2)},minmax(0,1fr))`
+    };
+    return `<div class="quarto-footer-band"><div class="quarto-footer-inner"${style(inner)}>` +
+      `<div class="quarto-footer-row${align ? ` quarto-footer-align-${align}` : ""}"${style(grid)}>${items.map(columnHtml).join("")}</div></div></div>`;
+  }
+
+  function footerHtml(options, shown, widths, align) {
+    const { image, "image-overlay": overlay } = options;
+    const vars = {
+      "--ft-bg": options.background,
+      "--ft-color": options.color,
+      "--ft-link": options["link-color"],
+      "--ft-overlay": overlay?.light,
+      "--ft-overlay-dark": overlay?.dark,
+      "--ft-bt-w": options["border-top"] && `${options["border-top"]}px`
+    };
+    const cover = (src, mode) => `<img class="quarto-footer-cover quarto-footer-${mode}-only" src="${src}" alt="" aria-hidden="true">`;
+    return `<footer class="quarto-footer quarto-footer-bp-${options.breakpoint || "lg"}${options.container ? " quarto-footer-fluid" : ""}${image ? " quarto-footer-has-cover" : ""}"${style(vars)}>` +
+      (image ? cover(image.light, "light") + cover(image.dark, "dark") : "") +
+      (overlay ? '<div class="quarto-footer-overlay" aria-hidden="true"></div>' : "") +
+      rowHtml(shown, widths, {}, align) +
+      rowHtml([{ text: "© 2027 My Project" }], [], { "--ftr-bt-w": "1px", "--ftr-padding": "1.25rem 0" }, align) + "</footer>";
+  }
+
+  // Text with other characters needs quotes in YAML
+  const scalar = (value) => /^[A-Za-z][\w ./-]*$|^\d+$/.test(value) ? value : JSON.stringify(value);
+  const map = (value) => `{ ${Object.entries(value).map(([key, item]) => `${key}: ${scalar(item)}`).join(", ")} }`;
+
+  function yaml(options, shown, widths, align) {
+    const lines = ["filters:", "  - footer", "", "page:", "  footer:"];
+    const add = (indent, name, value) => lines.push(`${" ".repeat(indent)}${name}: ${typeof value === "object" ? map(value) : scalar(value)}`);
+    for (const [name, value] of Object.entries(options)) add(4, name, value);
+    lines.push("    row-1:");
+    if (widths.length) lines.push(`      widths: ${JSON.stringify(widths.join(" "))}`);
+    if (align) add(6, "align", align);
+    shown.forEach((column, i) => {
+      lines.push(`      column-${i + 1}:`);
+      for (const name of ["image", "brand", "title", "text"]) if (column[name]) add(8, name, column[name]);
+      for (const [name, setting, initial] of [["links", "links-layout", "stacked"], ["socials", "socials-style", "plain"]]) {
+        if (!column[name]) continue;
+        if (fields[setting].value !== initial) add(8, setting, fields[setting].value);
+        lines.push(`        ${name}:`, ...column[name].map((item) => `          - ${map(item)}`));
+      }
+    });
+    lines.push("    row-2:", "      border-top: 1", "      padding: 1.25rem 0");
+    if (align) add(6, "align", align);
+    lines.push("      column-1:", '        text: "© 2027 My Project"');
+    return lines.join("\n");
+  }
+
+  // Shows the frame with the chosen screen width, scaled down to the space on the page
+  function resize() {
+    const footer = frame.contentDocument.querySelector("footer");
+    if (!footer) return;
+    const width = +fields.screen.value;
+    const space = box.parentElement.clientWidth - 2;
+    const scale = Math.min(1, space / width);
+    frame.style.width = `${width}px`;
+    frame.style.transform = `scale(${scale})`;
+    const height = footer.getBoundingClientRect().height;
+    frame.style.height = `${height}px`;
+    box.style.width = `${width * scale + 2}px`;
+    box.style.height = `${height * scale + 2}px`;
+  }
+
+  function update() {
+    for (const output of form.querySelectorAll("output")) {
+      const input = document.getElementById(output.htmlFor.value);
+      output.value = input.value + ({ border: "px", overlay: "%" }[input.name] || "");
+    }
+    document.getElementById("pg-own-fields").hidden = !fields.own.checked;
+    document.getElementById("pg-image-fields").hidden = !fields.image.checked;
+
+    const options = readOptions();
+    const shown = columns.slice(0, +fields.columns.value);
+    const widths = readWidths().slice(0, shown.length);
+    const align = fields.align.value === "left" ? "" : fields.align.value;
+    document.getElementById("pg-yaml").textContent = yaml(options, shown, widths, align);
+    frame.contentDocument.body.innerHTML = footerHtml(options, shown, widths, align);
+    resize();
+  }
+
+  // Gives the frame the styles and the light or dark mode of this page
+  function load() {
+    const styles = [...document.querySelectorAll('link[rel="stylesheet"]')].map((sheet) => `<link rel="stylesheet" href="${sheet.href}">`);
+    const mode = document.body.classList.contains("quarto-dark") ? "quarto-dark" : "quarto-light";
+    frame.onload = () => {
+      new ResizeObserver(resize).observe(frame.contentDocument.body);
+      update();
+    };
+    frame.srcdoc = `<!DOCTYPE html><base href="${document.baseURI}" target="_blank">${styles.join("")}` +
+      `<style>html, body { min-height: 0 !important; margin: 0; padding: 0; overflow: hidden; } .quarto-footer { margin-top: 0; }</style><body class="${mode}">`;
+  }
+
+  let mode = document.body.classList.contains("quarto-dark");
+  new MutationObserver(() => {
+    const dark = document.body.classList.contains("quarto-dark");
+    if (dark !== mode) {
+      mode = dark;
+      load();
+    }
+  }).observe(document.body, { attributeFilter: ["class"] });
+
+  if (window.innerWidth < 768) fields.screen.value = "390";
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("input", () => frame.contentDocument.body && update());
+  window.addEventListener("resize", resize);
+  load();
+});
+</script>
+```

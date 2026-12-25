@@ -1,0 +1,315 @@
+---
+title: Usage
+format: html
+---
+
+The footer is set under `page: footer:`. In `_quarto.yml` it is added to the whole website, and in the YAML of a page only to that page. The filter is needed too:
+
+```yaml
+filters:
+  - footer
+
+page:
+  footer:
+    row-1:
+      widths: "2 1"
+      column-1:
+        brand: My Project
+        text: A short description
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+      column-2:
+        title: Links
+        links:
+          - { text: Docs, href: docs.qmd }
+          - { text: Blog, href: blog.qmd }
+    row-2:
+      border-top: 1
+      column-1:
+        text: "© 2027 My Project"
+```
+
+::: {.callout-note}
+## Why `page: footer:`?
+
+Quarto doesn't allow other options under `website:`, and `footer:` is already an option for slides.
+:::
+
+The examples open small test websites. Go back with **← Project site** in their navbar.
+
+## Rows and columns
+
+Rows are `row-1`, `row-2` and so on, and columns are `column-1`, `column-2` and so on. They are shown in the order of their numbers. Rows and columns without content are left out.
+
+```yaml
+page:
+  footer:
+    row-1:
+      column-1:
+        title: Product
+        links:
+          - { text: Pricing, href: pricing.qmd }
+      column-2:
+        title: Company
+        links:
+          - { text: About, href: about.qmd }
+    row-2:
+      column-1:
+        text: "© 2027 Company"
+```
+
+Examples: [1 to 6 columns](tests/01-basic/index.html) and [rows](tests/04-rows/index.html)
+
+## Column widths
+
+The columns have the same width. To change it, set `widths` with one value for each column. Numbers are shares of the space, and other values are CSS lengths. `width` sets the width of a single column.
+
+```yaml
+row-1:
+  widths: "4 2 2 2"             # or "40% 20% 20% 20%", "320px 1 1 1", "auto 1 1 auto"
+  column-1:
+    text: Wide column
+  column-2:
+    width: 300px
+```
+
+Write `widths` as a string. In lists in `_quarto.yml`, Quarto removes repeated items, so `[4, 2, 2, 2]` becomes `[4, 2]`.
+
+Examples: [widths](tests/02-widths/index.html)
+
+## Narrow screens
+
+On screens that are narrower than `breakpoint`, a row shows two columns side by side, and below 576 pixels one. `container: fluid` uses the full width of the window.
+
+```yaml
+page:
+  footer:
+    breakpoint: md              # sm: 576, md: 768, lg: 992 and xl: 1200 pixels
+    container: fluid
+```
+
+## Column content
+
+The content of a column is always shown in this order: logo and brand, title, text, links, badges and social icons.
+
+```yaml
+column-1:
+  image: { src: logo.svg, dark: logo-dark.svg, alt: Logo }
+  brand: My Project
+  image-href: index.qmd
+  title: Heading
+  text: "Markdown with **bold** and [links](https://example.com)"
+  links:
+    - Only text
+    - { text: Docs, href: docs.qmd }
+    - { text: New tab, href: "https://example.com", target: _blank }
+    - { text: Email, icon: envelope, href: "mailto:me@example.com" }
+    - { text: Pricing, href: pricing.qmd, badge: New }
+  links-layout: inline
+  badges:
+    - { text: All systems operational, href: status.qmd, dot: "#16a34a" }
+  socials-style: circle
+  socials:
+    - { icon: github, href: "https://github.com", label: GitHub }
+```
+
+Examples: [links, icons, badges and social icons](tests/03-links-socials/index.html)
+
+### Icons
+
+`icon: github` is a [Bootstrap icon](https://icons.getbootstrap.com/), which Quarto already includes. A value with a space, or that starts with `fa-`, is used as classes for another icon font, such as `icon: "fa-brands fa-mastodon"`. Add that font to the page yourself, for example with `include-in-header`.
+
+## Image behind the footer
+
+Add a color over the image with `image-overlay`, so that the text can be read.
+
+```yaml
+page:
+  footer:
+    image: cover.jpg                        # or { light: cover.webp, dark: cover.jpg }
+    image-overlay: "rgba(30, 0, 60, 0.65)"
+    image-position: left top
+    color: "#ffffff"
+    link-color: "#ffffff"
+```
+
+Examples: [image](tests/05-cover-image/index.html)
+
+## Colors and borders
+
+Without options, the footer uses the colors of the theme, with a slightly tinted background, and has no border. Set `link-color: "var(--bs-link-color)"` to use the link color of the theme.
+
+```yaml
+page:
+  footer:
+    border-top: { width: 4, color: "#6f42c1" }     # or only a width: 4
+    background: { light: "#ffffff", dark: "#111827" }
+    color: { light: "#111111", dark: "#ffffff" }
+    row-1:
+      background: "#6f42c1"
+      border-bottom: 1
+      padding: 1.5rem 0
+      gap: 3rem
+      align: center
+      valign: center
+```
+
+Write colors in quotes, because `#` starts a comment in YAML. Values that are not a plain color or length are ignored with a warning.
+
+Examples: [borders and themes](tests/06-border-theme/index.html), [custom theme](tests/06b-theme-single/index.html) and [rows](tests/04-rows/row-styles.html)
+
+## Custom HTML
+
+HTML can be added above and below the footer, a row or a column, inside a column, and in links and social icons.
+
+````yaml
+page:
+  footer:
+    html-before: |
+      <div style="background:#6f42c1; color:#fff; text-align:center; padding:.6rem">Banner</div>
+    html-after: |
+      <div class="quarto-footer-container">Aligned with the rows</div>
+    row-1:
+      column-1:
+        html: |
+          <form><input type="email"> <button>Subscribe</button></form>
+        links:
+          - { text: Press, href: press.qmd, html: "<kbd>P</kbd>" }
+      column-2:
+        html:
+          file: snippet.html
+````
+
+- Quarto reads text in YAML as markdown. A `|` block works for most HTML. Use `` '`<div>one line</div>`{=html}' `` for a single line that starts with a tag, and a file for long HTML, `<style>` and `<script>`.
+- The path of a file is relative to the page or the root of the project.
+- HTML above and below the footer or a row has the full width. The class `quarto-footer-container` aligns it with the rows.
+- The HTML is added as it is, so only use HTML that you trust.
+- Paths inside the HTML aren't changed. Use full links, so that they work on all pages.
+
+Examples: [custom HTML](tests/11-custom-html/index.html)
+
+## Shortcodes
+
+Shortcodes work in all texts, links and HTML of the footer. With `meta`, the footer of a website can show something from each page.
+
+```yaml
+page:
+  footer:
+    row-1:
+      column-1:
+        brand: "{{{< var project.name >}}}"
+        text: "This page: {{{< meta title >}}}"
+        links:
+          - { text: Source, href: "{{{< var project.repo >}}}" }
+```
+
+Examples: [shortcodes](tests/12-shortcodes/index.html)
+
+## Single pages
+
+A footer in the YAML of a page replaces the footer of the website. Nothing is combined, so repeat what you want to keep. `false` removes the footer:
+
+```yaml
+---
+title: No footer here
+page:
+  footer: false
+---
+```
+
+The `page-footer` of Quarto can be used at the same time. It is shown below this footer.
+
+Examples: [single pages](tests/07-page-overrides/index.html) and [documents without a website](tests/14-documents/index.html)
+
+## Paths
+
+Paths of images and links are relative to the root of the project, and work from pages in all folders. Quarto only copies images that are set with an option, not those in CSS.
+
+## Warnings
+
+Misspelled options and values that are not possible are ignored, with a warning in the terminal:
+
+```
+footer: unknown option 'txet' in 'page > footer > row-1 > column-1'. Options: width, align, ...
+```
+
+Examples: [warnings](tests/13-warnings/index.html) and [edge cases](tests/10-edge-cases/index.html)
+
+## Options
+
+### Footer options
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `row-1`, `row-2`, ... | map | none | Rows, in the order of their numbers |
+| `background` | color | from the theme | Background color |
+| `color` | color | from the theme | Text color |
+| `link-color` | color | same as the text | Link color |
+| `border-top` | border | none | Line above the footer |
+| `image` | path | none | Image behind the footer |
+| `image-overlay` | color | none | Color over the image, such as `rgba(0,0,0,0.5)` |
+| `image-position` | string | `center` | CSS `object-position` of the image |
+| `image-fit` | string | `cover` | CSS `object-fit` of the image |
+| `breakpoint` | string | `lg` | `sm`, `md`, `lg` or `xl`. Screen size from which all columns are side by side |
+| `container` | string | `fixed` | `fixed` or `fluid` (full width) |
+| `max-width` | length | `1140px` | Width of the content when `container` is `fixed` |
+| `html-before`, `html-after` | HTML | none | Custom HTML above the first row and below the last row |
+
+Colors and images can differ in light and dark mode: `{ light: "#ffffff", dark: "#111827" }`. A border is a width, or a map: `{ width: 3, color: teal, style: dashed }`.
+
+### Row options
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `column-1`, `column-2`, ... | map | none | Columns, in the order of their numbers |
+| `widths` | string | equal | One width for each column, such as `"2 1 1"` or `"300px 1 1"` |
+| `background`, `color`, `link-color` | color | from the footer | Colors of this row |
+| `border-top`, `border-bottom` | border | none | Lines above and below the row |
+| `padding` | length | `2.5rem 0` | Space above and below the content |
+| `gap` | length | `2rem` | Space between the columns |
+| `align` | string | `left` | `left`, `center` or `right` |
+| `valign` | string | `top` | `top`, `center`, `bottom` or `stretch` |
+| `html-before`, `html-after` | HTML | none | Custom HTML above and below the columns |
+
+### Column options
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `image` | path or map | none | Logo. The map can have `src`, `dark`, `alt`, `width` and `height` |
+| `brand` | text | none | Name next to the logo |
+| `image-href`, `brand-href` | link | none | Link of the logo and the name |
+| `title` | text | none | Heading |
+| `text` | text | none | Text |
+| `links` | list | none | [Links](#links-badges-and-socials) |
+| `links-layout` | string | `stacked` | `stacked` or `inline` (on one line) |
+| `badges` | list | none | [Badges](#links-badges-and-socials) |
+| `socials` | list | none | [Social icons](#links-badges-and-socials) |
+| `socials-style` | string | `plain` | `plain`, `circle` or `square` |
+| `width` | length | from `widths` | Width of this column |
+| `align`, `valign` | string | from the row | Alignment of this column |
+| `html` | HTML | none | Custom HTML between the text and the links |
+| `html-before`, `html-after` | HTML | none | Custom HTML at the start and end of the column |
+
+Texts can have markdown, such as `**bold**` and links.
+
+### Links, badges and socials
+
+| Option | Used in | Description |
+|---|---|---|
+| `text` | links, badges | Text |
+| `href` | all | Link |
+| `icon` | all | Name of a [Bootstrap icon](https://icons.getbootstrap.com/), or the classes of another icon font |
+| `image` | links, socials | Image instead of an icon. A path, or a map as for the logo |
+| `label` | socials | Text for screen readers and the tooltip |
+| `badge` | links | Small label after the text, such as `New` |
+| `dot` | badges | Color of a dot before the text |
+| `html` | links, socials | Custom HTML in the item |
+| `target` | all | `_blank` opens a new tab |
+
+## Limitations
+
+- The footer is only added to HTML documents, websites and dashboards, not to slides or PDF
+- Icons come with the themes of Quarto. They are missing with `theme: none` and `minimal: true`
+- Write `widths` as a string in `_quarto.yml`. Quarto removes repeated items from lists there, so `[2, 1, 1]` becomes `[2, 1]`
+- For the same reason, two identical links in a list are shown once
+- In a dashboard, set `scrolling: true` when the rows have fixed heights that are taller than the window. Otherwise the rows can continue behind the footer

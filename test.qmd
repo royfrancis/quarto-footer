@@ -1,0 +1,189 @@
+---
+title: Test
+format: html
+---
+
+Each test is a small website with its own settings, because the footer is mostly set for a whole website. They use the themes of Quarto. Go back with **← Project site** in their navbar.
+
+Look at the pages in a wide and a narrow window, and in light and dark mode if the website has a switch.
+
+::: {.callout-note}
+The tests are built by `build-site.sh`. They are missing if the website is built with `quarto render`.
+:::
+
+## Columns
+
+1 to 6 columns with the same width. Folder: [`01-basic`](tests/01-basic/index.html)
+
+| Page | Expected |
+|---|---|
+| [1 column](tests/01-basic/cols-1.html) | 1 column with the full width |
+| [2 columns](tests/01-basic/cols-2.html) | 2 columns with the same width |
+| [3 columns](tests/01-basic/cols-3.html) | 3 columns with the same width |
+| [4 columns](tests/01-basic/cols-4.html) | 4 columns with the same width |
+| [5 columns](tests/01-basic/cols-5.html) | 5 columns with the same width |
+| [6 columns](tests/01-basic/cols-6.html) | 6 columns with the same width |
+
+## Widths
+
+Columns with custom widths. Folder: [`02-widths`](tests/02-widths/index.html)
+
+| Page | Expected |
+|---|---|
+| [No widths](tests/02-widths/equal-default.html) | Five columns with the same width |
+| [Numbers](tests/02-widths/fr-numbers.html) | The first column is twice as wide as the other three |
+| [Percentages](tests/02-widths/percent.html) | The first column has 40% of the width, and the other three 20% |
+| [Pixels](tests/02-widths/pixels.html) | The first column is 320 pixels wide, and the others share the rest |
+| [Auto](tests/02-widths/auto.html) | The first and last columns are as wide as their content |
+| [Width of one column](tests/02-widths/column-override.html) | The second column is 300 pixels wide |
+| [Different rows](tests/02-widths/mixed-rows.html) | The first row has a wide first column, and the second row a narrow first column |
+| [Written as a string](tests/02-widths/string-form.html) | Same as Numbers |
+
+## Links, icons and badges
+
+Text links, two icon fonts, image links, badges, social icons and a logo. Folder: [`03-links-socials`](tests/03-links-socials/index.html)
+
+| Page | Expected |
+|---|---|
+| [All items](tests/03-links-socials/index.html) | All links, icons and images are shown. The social icons are in circles in the first row, and plain and in squares in the second |
+| [Page in a folder](tests/03-links-socials/sub/page.html) | Same footer. The logo is shown and the internal link works |
+
+## Rows
+
+Number, order and style of rows. Folder: [`04-rows`](tests/04-rows/index.html)
+
+| Page | Expected |
+|---|---|
+| [1 row](tests/04-rows/rows-1.html) | One row |
+| [3 rows](tests/04-rows/rows-3.html) | Three rows |
+| [5 rows](tests/04-rows/rows-5.html) | Five rows |
+| [Order](tests/04-rows/rows-ordering.html) | Rows 1, 2, 3, 10 and 11, in this order |
+| [Styles](tests/04-rows/row-styles.html) | Each row has its own colors, borders, spacing and alignment |
+| [Empty rows](tests/04-rows/skipped.html) | Empty rows and columns are left out |
+
+## Image
+
+Image behind the footer. Folder: [`05-cover-image`](tests/05-cover-image/index.html)
+
+| Page | Expected |
+|---|---|
+| [With overlay](tests/05-cover-image/overlay.html) | Dark purple color over the image, with white text |
+| [Without overlay](tests/05-cover-image/no-overlay.html) | Only the image, with the text color of the theme |
+| [Light and dark](tests/05-cover-image/light-dark.html) | Light image in light mode, and dark image in dark mode |
+| [Position and fit](tests/05-cover-image/position.html) | The whole image is shown at the top left |
+
+## Colors and borders
+
+Borders and colors in light and dark mode. Folder: [`06-border-theme`](tests/06-border-theme/index.html)
+
+| Page | Expected |
+|---|---|
+| [No border](tests/06-border-theme/border-default.html) | No line above the footer |
+| [Width](tests/06-border-theme/border-width.html) | Line of 4 pixels in the border color of the theme |
+| [Width and color](tests/06-border-theme/border-color.html) | Purple line of 6 pixels |
+| [Light and dark border](tests/06-border-theme/border-light-dark.html) | The line has another color in dark mode |
+| [Light and dark colors](tests/06-border-theme/colors.html) | Background, text and links have other colors in dark mode |
+| [No colors](tests/06-border-theme/theme-defaults.html) | The colors of the theme, also in dark mode |
+
+## Custom theme
+
+Theme with a SCSS file and without dark mode. Folder: [`06b-theme-single`](tests/06b-theme-single/index.html)
+
+| Page | Expected |
+|---|---|
+| [Theme](tests/06b-theme-single/index.html) | The footer has the font and the colors of the theme |
+
+## Single pages
+
+Other footers on single pages, together with the page-footer of Quarto. Folder: [`07-page-overrides`](tests/07-page-overrides/index.html)
+
+| Page | Expected |
+|---|---|
+| [Footer of the website](tests/07-page-overrides/about.html) | Two columns, with the page-footer below |
+| [Own footer](tests/07-page-overrides/override.html) | Only one column, with the page-footer below |
+| [No footer](tests/07-page-overrides/disabled.html) | Only the page-footer |
+| [Page in a folder](tests/07-page-overrides/sub/page.html) | Footer of the website. The links work |
+
+## Newsletter
+
+Complete example with five columns and round social icons. Folder: [`08-newsletter`](tests/08-newsletter/index.html)
+
+| Page | Expected |
+|---|---|
+| [Example](tests/08-newsletter/index.html) | Purple footer, also in dark mode, with a line above the last row |
+| [Page in a folder](tests/08-newsletter/sub/page.html) | Same footer. The logo is shown and the links work |
+
+## Company
+
+Complete example with a badge and a last row in another color. Folder: [`09-company`](tests/09-company/index.html)
+
+| Page | Expected |
+|---|---|
+| [Example](tests/09-company/index.html) | Four columns, a badge with a green dot, and links on one line in the last row |
+| [Page in a folder](tests/09-company/sub/page.html) | Same footer. The logo is shown and the links work |
+
+## Edge cases
+
+Unusual content and settings. Folder: [`10-edge-cases`](tests/10-edge-cases/index.html)
+
+| Page | Expected |
+|---|---|
+| [One column](tests/10-edge-cases/one-column.html) | One column with the full width |
+| [Eight columns](tests/10-edge-cases/eight-columns.html) | Eight narrow columns |
+| [Empty footer](tests/10-edge-cases/empty-config.html) | No footer and no warning |
+| [Row without columns](tests/10-edge-cases/no-columns.html) | No footer, and a warning about `title` |
+| [Unsafe values](tests/10-edge-cases/unsafe-values.html) | The footer has the colors of the theme, and there are warnings |
+| [Long content](tests/10-edge-cases/long-content.html) | Long words stay in the column, and the page has no horizontal scrollbar |
+| [Special characters](tests/10-edge-cases/special-characters.html) | Red border, link in the link color, and the hyphens are kept in the link |
+| [Missing files](tests/10-edge-cases/missing-assets.html) | The page is built. The image and the link are broken |
+| [Footer turned off](tests/10-edge-cases/native-only.html) | Only the page-footer of Quarto |
+| [Slides](tests/10-edge-cases/slides.html) | No footer |
+
+## Custom HTML
+
+HTML in all places. Folder: [`11-custom-html`](tests/11-custom-html/index.html)
+
+| Page | Expected |
+|---|---|
+| [Footer](tests/11-custom-html/footer-level.html) | A banner above the rows and a text below them |
+| [Rows](tests/11-custom-html/row-level.html) | HTML above and below the columns of a row |
+| [Columns](tests/11-custom-html/column-level.html) | HTML at the start, in the middle and at the end of a column |
+| [Links and social icons](tests/11-custom-html/item-level.html) | HTML in links, and a star and letters as social icons |
+| [From a file](tests/11-custom-html/from-file.html) | The text of the file is shown twice |
+| [From a file, page in a folder](tests/11-custom-html/sub/from-file.html) | The text of the file is shown twice |
+| [Styles and scripts](tests/11-custom-html/style-script.html) | The style is used and the script runs |
+| [Without rows](tests/11-custom-html/only-html.html) | Only the HTML is shown |
+
+## Shortcodes
+
+Shortcodes in all texts and links. Folder: [`12-shortcodes`](tests/12-shortcodes/index.html)
+
+| Page | Expected |
+|---|---|
+| [Footer of the website](tests/12-shortcodes/index.html) | Real values everywhere, such as the title of the page and the year |
+| [Footer of a page](tests/12-shortcodes/page-level.html) | The title and subtitle of that page |
+| [Page in a folder](tests/12-shortcodes/sub/nested.html) | The title of that page |
+
+## Warnings
+
+Misspelled options and values that are not possible. The warnings are shown in the terminal when the site is built. Folder: [`13-warnings`](tests/13-warnings/index.html)
+
+| Page | Expected |
+|---|---|
+| [Footer options](tests/13-warnings/footer.html) | No footer, and two warnings |
+| [Row options](tests/13-warnings/row.html) | Only the first column, and two warnings |
+| [Column options](tests/13-warnings/column.html) | Only the title of the first column, and two warnings |
+| [Items](tests/13-warnings/items.html) | A link and a badge without a link, and five warnings |
+| [Values](tests/13-warnings/values.html) | Defaults are used, and six warnings |
+
+## Documents
+
+Documents that are not part of a website. On short pages, the footer is at the bottom of the window. Folder: [`14-documents`](tests/14-documents/index.html)
+
+| Page | Expected |
+|---|---|
+| [Embedded resources](tests/14-documents/embed.html) | One HTML file with the logo and the icon |
+| [No theme](tests/14-documents/theme-none.html) | The footer has its columns, but no icons |
+| [Minimal](tests/14-documents/minimal.html) | The footer has its columns, but no icons |
+| [Long page](tests/14-documents/long.html) | The footer is below the text, and only visible at the end of the page |
+| [Dashboard](tests/14-documents/dashboard.html) | The footer is below the dashboard |
