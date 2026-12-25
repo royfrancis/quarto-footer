@@ -1,0 +1,14 @@
+docs
+data
+img
+tests
+_quarto.yml
+_*.*
+*.qmd
+build-site.sh
+changelog.md
+preview.*
+styles.*
+to-do.txt
+todo.txt
+prompt.txt
