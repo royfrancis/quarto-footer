@@ -1,0 +1,17 @@
+---
+title: "Theme defaults"
+page:
+  footer:
+    row-1:
+      column-1:
+        title: Footer
+        text: Border and color tests.
+        links:
+          - { text: A link, href: "https://example.com" }
+      column-2:
+        title: More
+        links:
+          - { text: Another link, href: "https://example.com" }
+---
+
+No colors set: follows the Bootstrap theme and the light/dark toggle.

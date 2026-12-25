@@ -1,0 +1,5 @@
+---
+title: Nested page
+---
+
+A page in a subdirectory. The site footer is used here, with its shortcodes resolved.

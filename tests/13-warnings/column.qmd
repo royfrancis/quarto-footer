@@ -1,0 +1,12 @@
+---
+title: Column options
+page:
+  footer:
+    row-1:
+      column-1:
+        title: First column
+        txet: Not shown
+      column-2: Not shown
+---
+
+`txet` is not an option, and `column-2` needs options such as `text`.

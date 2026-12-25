@@ -1,0 +1,47 @@
+---
+title: "Numeric ordering"
+page:
+  footer:
+    row-10:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.01)", dark: "rgba(255,255,255,0.01)" }
+      column-1:
+        text: "Row 10"
+      column-2:
+        align: right
+        text: "Row 10, column 2"
+    row-2:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.02)", dark: "rgba(255,255,255,0.02)" }
+      column-1:
+        text: "Row 2"
+      column-2:
+        align: right
+        text: "Row 2, column 2"
+    row-1:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.01)", dark: "rgba(255,255,255,0.01)" }
+      column-1:
+        text: "Row 1"
+      column-2:
+        align: right
+        text: "Row 1, column 2"
+    row-11:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.02)", dark: "rgba(255,255,255,0.02)" }
+      column-1:
+        text: "Row 11"
+      column-2:
+        align: right
+        text: "Row 11, column 2"
+    row-3:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.03)", dark: "rgba(255,255,255,0.03)" }
+      column-1:
+        text: "Row 3"
+      column-2:
+        align: right
+        text: "Row 3, column 2"
+---
+
+Rows defined as 10, 2, 1, 11, 3 must display as 1, 2, 3, 10, 11 (numeric, not alphabetical).

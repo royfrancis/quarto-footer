@@ -1,0 +1,13 @@
+---
+title: 13-warnings
+---
+
+Misspelled options and values that are not possible. They are ignored, and a warning in the terminal tells which one it is and what can be used instead.
+
+Pages in this test site:
+
+- [Footer options](footer.qmd): Two warnings, for `colour` and `row1`. No footer, because no row is left.
+- [Row options](row.qmd): Two warnings, for `backgroud` and `column2`. Only the first column is shown.
+- [Column options](column.qmd): Two warnings, for `txet` and the column that is only a text. The title of the first column is shown.
+- [Items](items.qmd): Five warnings, one for each item, the logo and the border.
+- [Values](values.qmd): Six warnings, one for each value. The defaults are used instead.

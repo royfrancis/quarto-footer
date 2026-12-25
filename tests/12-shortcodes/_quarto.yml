@@ -1,0 +1,52 @@
+project:
+  type: website
+
+website:
+  title: "12-shortcodes"
+  navbar:
+    left:
+      - href: index.qmd
+      - href: page-level.qmd
+      - href: sub/nested.qmd
+    right:
+      - text: "← Project site"
+        href: ../../index.html
+        aria-label: "Back to the project website"
+
+brand: false
+
+filters:
+  - footer
+
+shortcodes:
+  - shortcodes.lua
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+
+page:
+  footer:
+    row-1:
+      widths: "2 1 1"
+      column-1:
+        brand: "{{< var project.name >}}"
+        text: "{{< var project.tagline >}}. Page: *{{< meta title >}}*. Built in {{< year >}}."
+        socials:
+          - { icon: github, href: "{{< var project.repo >}}", label: "{{< var project.name >}} on GitHub" }
+      column-2:
+        title: "{{< var labels.links >}}"
+        links:
+          - { text: "{{< var labels.repo >}}", href: "{{< var project.repo >}}" }
+          - { text: "Greeting: {{< greet world >}}", href: "https://example.com" }
+      column-3:
+        title: "Custom HTML"
+        html: |
+          <p>Year <b>{{< year >}}</b> in a block, project <code>{{< var project.name >}}</code>.</p>
+    row-2:
+      padding: 1rem 0
+      border-top: 1
+      column-1:
+        text: "© {{< year >}} {{< var project.name >}}"

@@ -1,0 +1,12 @@
+---
+title: 05-cover-image
+---
+
+Background cover image for the whole footer.
+
+Pages in this test site:
+
+- [Cover with overlay](overlay.qmd): `image` + `image-overlay`.
+- [Cover without overlay](no-overlay.qmd): `image` only; default text colors.
+- [Light/dark cover](light-dark.qmd): `image: {light, dark}` and `image-overlay: {light, dark}`. Toggle dark mode in the navbar.
+- [Position and fit](position.qmd): `image-position: left top`, `image-fit: contain`.

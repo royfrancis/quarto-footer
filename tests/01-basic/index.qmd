@@ -1,0 +1,14 @@
+---
+title: 01-basic
+---
+
+Equal split of 1 to 6 columns. Each page defines its own footer.
+
+Pages in this test site:
+
+- [1 column](cols-1.qmd): Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+- [2 columns](cols-2.qmd): Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+- [3 columns](cols-3.qmd): Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+- [4 columns](cols-4.qmd): Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+- [5 columns](cols-5.qmd): Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+- [6 columns](cols-6.qmd): Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.

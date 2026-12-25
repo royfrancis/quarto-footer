@@ -1,0 +1,38 @@
+---
+title: "Per-row styling"
+page:
+  footer:
+    background: { light: "#f8f9fa", dark: "#212529" }
+    row-1:
+      padding: 3rem 0
+      gap: 4rem
+      column-1:
+        title: Padding 3rem, gap 4rem
+        text: Large row.
+      column-2:
+        title: Second column
+        text: Second column text.
+    row-2:
+      align: center
+      border-top: { width: 2, color: "#6f42c1" }
+      border-bottom: { width: 2, color: "#6f42c1" }
+      padding: 1rem 0
+      column-1:
+        text: "Centered row with top and bottom borders"
+    row-3:
+      background: "#6f42c1"
+      color: "#ffffff"
+      link-color: "#ffe066"
+      padding: 1rem 0
+      valign: center
+      column-1:
+        text: "Full-width colored band (row background and text color)"
+      column-2:
+        align: right
+        links-layout: inline
+        links:
+          - { text: Yellow link, href: "https://example.com" }
+          - { text: Another, href: "https://example.com" }
+---
+
+Row-level background, color, link-color, border-top/bottom, padding, gap, align, valign.

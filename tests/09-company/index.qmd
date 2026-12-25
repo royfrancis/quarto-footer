@@ -1,0 +1,10 @@
+---
+title: 09-company
+---
+
+Footer of a company: plain social icons, a badge with a status dot, a "New" badge on a link, and a last row with its own background and links on one line.
+
+Pages in this test site:
+
+- [About](about.qmd): Link target.
+- [Sub page](sub/page.qmd): Check logo and links from a subdirectory.

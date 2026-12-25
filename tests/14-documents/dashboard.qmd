@@ -1,0 +1,12 @@
+---
+title: Dashboard
+format:
+  dashboard:
+    theme: cosmo
+---
+
+## Row
+
+::: {.card title="Card"}
+The footer is below the dashboard.
+:::

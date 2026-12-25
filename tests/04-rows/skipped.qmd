@@ -1,0 +1,13 @@
+---
+title: "Empty rows skipped"
+page:
+  footer:
+    row-1: {}
+    row-2:
+      column-1:
+        text: "Only row-2 has columns; row-1 is empty and skipped."
+    row-3:
+      column-1: {}
+---
+
+Empty rows and empty columns must not break the page.

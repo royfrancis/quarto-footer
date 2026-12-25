@@ -1,0 +1,37 @@
+---
+title: "Column level"
+page:
+  footer:
+    row-1:
+      widths: "2 2 1 1"
+      column-1:
+        html-before: '`<div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;opacity:.6">html-before</div>`{=html}'
+        title: Order of content
+        text: "Column content order is: html-before, logo/brand, title, text, html, links, badges, socials, html-after."
+        html: |
+          <div style="border-left:3px solid #6f42c1;padding-left:.75rem"><b>html</b> sits after the text and before the links.</div>
+        links:
+          - { text: A link, href: "https://example.com" }
+        html-after: '`<div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;opacity:.6">html-after</div>`{=html}'
+      column-2:
+        title: Only custom HTML
+        html: |
+          <form onsubmit="return false" style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <input type="email" placeholder="you@example.com" aria-label="Email" class="form-control" style="max-width:14rem">
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+          <small style="opacity:.7">Non-functional demo form.</small>
+      column-3:
+        title: Inline SVG
+        html: |
+          <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="demo graphic">
+            <circle cx="32" cy="32" r="28" fill="currentColor" opacity=".15"/>
+            <path d="M16 34l10 10 22-24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+      column-4:
+        title: Details
+        html: |
+          <details><summary>Click to expand</summary>Hidden content inside a details element.</details>
+---
+
+`html-before`, `html` and `html-after` on a column, and columns that consist only of custom HTML.

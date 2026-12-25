@@ -1,0 +1,5 @@
+---
+title: "Subdirectory page"
+---
+
+Footer image and link paths must still resolve from here.

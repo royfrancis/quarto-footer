@@ -1,0 +1,24 @@
+---
+title: "Row level"
+page:
+  footer:
+    row-1:
+      html-before: |
+        <div class="quarto-footer-container" style="padding-top:1.5rem;font-weight:600">Before row-1 (html-before on the row)</div>
+      html-after: |
+        <div class="quarto-footer-container" style="padding-bottom:1rem;opacity:.7">After row-1 (html-after on the row)</div>
+      column-1:
+        title: Column 1
+        text: Row 1 content.
+      column-2:
+        title: Column 2
+        text: Row 1 content.
+    row-2:
+      background: { light: "rgba(0,0,0,0.05)", dark: "rgba(255,255,255,0.06)" }
+      html-before: |
+        <hr class="quarto-footer-container" style="margin-block:0;opacity:.2">
+      column-1:
+        text: Row 2, with an `hr` before it from `html-before`.
+---
+
+`html-before` and `html-after` on a row, inside the row's background band.

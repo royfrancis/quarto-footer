@@ -1,0 +1,9 @@
+---
+title: 06b-theme-single
+---
+
+
+
+Pages in this test site:
+
+- [Another page](page.qmd): Single-theme site (lux) with a custom SCSS tweak; no dark toggle.

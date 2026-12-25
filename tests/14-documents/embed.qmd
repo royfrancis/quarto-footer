@@ -1,0 +1,9 @@
+---
+title: Embedded resources
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+---
+
+One HTML file with the logo, the icon and the styles inside it.

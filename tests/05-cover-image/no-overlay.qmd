@@ -1,0 +1,19 @@
+---
+title: "Cover without overlay"
+page:
+  footer:
+    image: cover.webp
+    row-1:
+      padding: 4rem 0
+      column-1:
+        title: Cover image
+        text: Text over a background cover image.
+        links:
+          - { text: A link, href: "https://example.com" }
+      column-2:
+        title: More
+        links:
+          - { text: Another link, href: "https://example.com" }
+---
+
+`image` only; default text colors.

@@ -1,0 +1,8 @@
+---
+title: No theme
+format:
+  html:
+    theme: none
+---
+
+The icons are missing, because they come with a theme.

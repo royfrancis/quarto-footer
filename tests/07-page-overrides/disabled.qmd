@@ -1,0 +1,7 @@
+---
+title: "Footer disabled"
+page:
+  footer: false
+---
+
+`page: footer: false` removes our footer here; only the native page-footer remains.

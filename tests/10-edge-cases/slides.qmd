@@ -1,0 +1,10 @@
+---
+title: "Slides (revealjs)"
+format: revealjs
+---
+
+# Slides
+
+The extension must not inject a footer into revealjs output.
+
+[← Project site](../../index.html)

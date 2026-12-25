@@ -1,0 +1,14 @@
+---
+title: 04-rows
+---
+
+Any number of rows, ordering and per-row styling.
+
+Pages in this test site:
+
+- [1 row](rows-1.qmd): A single row.
+- [3 rows](rows-3.qmd): Three stacked rows.
+- [5 rows](rows-5.qmd): Any number of rows is supported.
+- [Numeric ordering](rows-ordering.qmd): Rows defined as 10, 2, 1, 11, 3 must display as 1, 2, 3, 10, 11 (numeric, not alphabetical).
+- [Per-row styling](row-styles.qmd): Row-level background, color, link-color, border-top/bottom, padding, gap, align, valign.
+- [Empty rows skipped](skipped.qmd): Empty rows and empty columns must not break the page.

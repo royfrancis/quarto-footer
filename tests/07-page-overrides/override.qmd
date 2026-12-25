@@ -1,0 +1,11 @@
+---
+title: "Page override replaces"
+page:
+  footer:
+    row-1:
+      column-1:
+        title: Overridden title
+        text: This page defines its own footer. It replaces the site footer entirely, so column-2 and other site settings are not inherited.
+---
+
+A `page: footer:` in front matter replaces the site-level footer entirely (no merging). Only column-1 exists here, so the site's column-2 is gone.

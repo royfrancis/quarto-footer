@@ -1,0 +1,21 @@
+---
+title: "Light/dark colors"
+page:
+  footer:
+    background: { light: "#fff3cd", dark: "#2b2100" }
+    color: { light: "#664d03", dark: "#ffda6a" }
+    link-color: { light: "#0a58ca", dark: "#6ea8fe" }
+
+    row-1:
+      column-1:
+        title: Footer
+        text: Border and color tests.
+        links:
+          - { text: A link, href: "https://example.com" }
+      column-2:
+        title: More
+        links:
+          - { text: Another link, href: "https://example.com" }
+---
+
+`background`, `color` and `link-color` as `{light, dark}`.

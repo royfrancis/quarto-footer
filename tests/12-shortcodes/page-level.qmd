@@ -1,0 +1,14 @@
+---
+title: Page-level shortcodes
+subtitle: Page front matter
+page:
+  footer:
+    row-1:
+      column-1:
+        title: "{{< meta subtitle >}}"
+        text: "Title: {{< meta title >}}. Project: {{< var project.name >}}. Year: {{< year >}}."
+        links:
+          - { text: "{{< var labels.repo >}}", href: "{{< var project.repo >}}" }
+---
+
+The footer of this page is defined in its own front matter and uses shortcodes, including `meta` values of this page.

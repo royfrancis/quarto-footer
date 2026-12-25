@@ -1,0 +1,25 @@
+---
+title: "Footer level"
+page:
+  footer:
+    html-before: |
+      <div style="background:#6f42c1;color:#fff;text-align:center;padding:.6rem 1rem;font-weight:600">
+        Announcement banner via <code>html-before</code> on the footer (full width, above the rows)
+      </div>
+    html-after: |
+      <div class="quarto-footer-container" style="text-align:center;padding-block:1rem;opacity:.7;font-size:.85rem">
+        Strip via <code>html-after</code> using the <code>quarto-footer-container</code> helper class (aligned with the rows)
+      </div>
+
+    row-1:
+      column-1:
+        title: Column 1
+        links:
+          - { text: Link, href: "https://example.com" }
+      column-2:
+        title: Column 2
+        links:
+          - { text: Link, href: "https://example.com" }
+---
+
+`html-before` and `html-after` on the footer.

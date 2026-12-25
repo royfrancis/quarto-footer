@@ -1,0 +1,26 @@
+---
+title: "Link and social items"
+page:
+  footer:
+    row-1:
+      widths: "1 1"
+      column-1:
+        title: Links with html
+        links:
+          - { text: Press, href: "https://example.com", html: '<kbd>P</kbd>' }
+          - { html: '<em>Custom item without text</em>', href: "https://example.com" }
+          - { html: '<span style="opacity:.6">Plain custom item, no link</span>' }
+      column-2:
+        title: Socials with html
+        socials-style: circle
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+          - href: "https://example.com"
+            label: Custom SVG
+            html: '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z" fill="currentColor"/></svg>'
+          - href: "https://example.com"
+            label: Text social
+            html: '<span style="font-size:.8rem;font-weight:700">AB</span>'
+---
+
+`html` on link items and social items (custom icon or content).

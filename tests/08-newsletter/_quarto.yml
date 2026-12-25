@@ -1,0 +1,77 @@
+project:
+  type: website
+
+website:
+  title: "08-newsletter"
+  navbar:
+    left:
+      - href: index.qmd
+      - href: about.qmd
+      - href: sub/page.qmd
+    right:
+      - text: "← Project site"
+        href: ../../index.html
+        aria-label: "Back to the project website"
+
+brand: false
+
+filters:
+  - footer
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+
+page:
+  footer:
+    background: { light: "#ecdff6", dark: "#2a1a3a" }
+    color: { light: "#1d1b20", dark: "#efe6f7" }
+    link-color: { light: "#5b2a86", dark: "#d4b8f0" }
+    row-1:
+      widths: "4 1.5 1.5 1.5 1.5"
+      padding: 3rem 0 2rem
+      column-1:
+        image: { src: logo.svg, dark: logo-dark.svg, alt: Logo }
+        brand: "Sample Weekly"
+        image-href: index.qmd
+        text: "A short newsletter with news, tips and events, every Monday."
+        socials-style: circle
+        socials:
+          - { icon: rss, href: "https://example.com/feed", label: RSS }
+          - { icon: mastodon, href: "https://mastodon.social", label: Mastodon }
+          - { icon: twitter-x, href: "https://x.com", label: X }
+          - { icon: linkedin, href: "https://linkedin.com", label: LinkedIn }
+          - { icon: youtube, href: "https://youtube.com", label: YouTube }
+          - { icon: facebook, href: "https://facebook.com", label: Facebook }
+          - { icon: github, href: "https://github.com", label: GitHub }
+      column-2:
+        title: TUNE IN
+        links:
+          - { text: Podcast, href: "https://example.com/podcast" }
+      column-3:
+        title: READ
+        links:
+          - { text: Latest issue, href: "https://example.com/latest" }
+          - { text: Archive, href: "https://example.com/archive" }
+          - { text: Topics, href: "https://example.com/topics" }
+          - { text: Popular, href: "https://example.com/popular" }
+          - { text: Search, href: "https://example.com/search" }
+      column-4:
+        title: CONTRIBUTE
+        links:
+          - { text: Submit a link, href: "https://example.com/submit" }
+          - { text: Next issue, href: "https://example.com/next" }
+          - { text: Sources, href: "https://example.com/sources" }
+          - { text: GitHub, href: "https://github.com" }
+      column-5:
+        title: ABOUT
+        links:
+          - { text: About us, href: about.qmd }
+          - { text: Privacy, href: "https://example.com/privacy" }
+    row-2:
+      padding: 1.25rem 0 2rem
+      border-top: { width: 2, color: { light: "#c8aee2", dark: "#5a3d78" } }
+      column-1:
+        text: "© 2026 Sample Weekly"

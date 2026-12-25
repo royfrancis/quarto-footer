@@ -1,0 +1,24 @@
+project:
+  type: default
+  output-dir: _site
+
+brand: false
+
+filters:
+  - footer
+
+page:
+  footer:
+    row-1:
+      widths: "2 1"
+      column-1:
+        image: { src: logo.svg, dark: logo-dark.svg, alt: Logo }
+        brand: "Brand"
+        text: "A footer in a document that is not part of a website."
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+      column-2:
+        title: Links
+        links:
+          - { text: All documents, href: index.html }
+          - { text: Example, icon: book, href: "https://example.com" }

@@ -1,0 +1,22 @@
+---
+title: "Cover with overlay"
+page:
+  footer:
+    image: cover.jpg
+    image-overlay: "rgba(30, 0, 60, 0.65)"
+    color: "#ffffff"
+    link-color: "#ffffff"
+    row-1:
+      padding: 4rem 0
+      column-1:
+        title: Cover image
+        text: Text over a background cover image.
+        links:
+          - { text: A link, href: "https://example.com" }
+      column-2:
+        title: More
+        links:
+          - { text: Another link, href: "https://example.com" }
+---
+
+`image` + `image-overlay`.

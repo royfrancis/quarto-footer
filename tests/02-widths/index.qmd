@@ -1,0 +1,16 @@
+---
+title: 02-widths
+---
+
+Custom column widths vs. the equal-split default.
+
+Pages in this test site:
+
+- [Widths as fr numbers](fr-numbers.qmd): `widths: [4, 2, 2, 2]`
+- [Widths as percentages](percent.qmd): `widths: ["40%", "20%", "20%", "20%"]`
+- [Widths in px](pixels.qmd): `widths: ["320px", 1, 1, 1]` (fixed first column, rest share)
+- [Auto width](auto.qmd): `widths: ["auto", 1, 1, "auto"]`
+- [Per-column override](column-override.qmd): `widths: [1,1,1,1]` but column-2 sets `width: 300px`, which wins for that column.
+- [Mixed rows](mixed-rows.qmd): Row 1 uses `[2,1,1]`, row 2 uses `[1,3]`.
+- [String form](string-form.qmd): `widths: "4 2 2 2"`. Prefer the string form in `_quarto.yml`: Quarto drops duplicate items from site-level lists (`[4,2,2,2]` would become `[4,2]`).
+- [Equal default](equal-default.qmd): No `widths`: five equal columns.

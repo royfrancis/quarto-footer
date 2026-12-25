@@ -1,0 +1,22 @@
+---
+title: "Light/dark cover"
+page:
+  footer:
+    image: { light: cover.webp, dark: cover.jpg }
+    image-overlay: { light: "rgba(255,255,255,0.5)", dark: "rgba(0,0,0,0.6)" }
+    color: { light: "#111111", dark: "#ffffff" }
+    link-color: { light: "#111111", dark: "#ffffff" }
+    row-1:
+      padding: 4rem 0
+      column-1:
+        title: Cover image
+        text: Text over a background cover image.
+        links:
+          - { text: A link, href: "https://example.com" }
+      column-2:
+        title: More
+        links:
+          - { text: Another link, href: "https://example.com" }
+---
+
+`image: {light, dark}` and `image-overlay: {light, dark}`. Toggle dark mode in the navbar.

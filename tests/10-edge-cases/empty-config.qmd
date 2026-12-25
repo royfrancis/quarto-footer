@@ -1,0 +1,7 @@
+---
+title: "Empty config"
+page:
+  footer: {}
+---
+
+`page: footer: {}` renders no footer and no errors.

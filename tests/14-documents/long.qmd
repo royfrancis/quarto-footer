@@ -1,0 +1,56 @@
+---
+title: Long page
+format:
+  html:
+    theme: cosmo
+---
+
+The footer comes after the last section.
+
+## Section 1
+
+{{< lipsum 1 >}}
+
+## Section 2
+
+{{< lipsum 1 >}}
+
+## Section 3
+
+{{< lipsum 1 >}}
+
+## Section 4
+
+{{< lipsum 1 >}}
+
+## Section 5
+
+{{< lipsum 1 >}}
+
+## Section 6
+
+{{< lipsum 1 >}}
+
+## Section 7
+
+{{< lipsum 1 >}}
+
+## Section 8
+
+{{< lipsum 1 >}}
+
+## Section 9
+
+{{< lipsum 1 >}}
+
+## Section 10
+
+{{< lipsum 1 >}}
+
+## Section 11
+
+{{< lipsum 1 >}}
+
+## Section 12
+
+{{< lipsum 1 >}}

@@ -1,0 +1,42 @@
+project:
+  type: website
+
+website:
+  page-footer:
+    center: "Native page-footer"
+  title: "10-edge-cases"
+  navbar:
+    left:
+      - href: index.qmd
+      - href: one-column.qmd
+      - href: eight-columns.qmd
+      - href: empty-config.qmd
+      - href: no-columns.qmd
+      - href: unsafe-values.qmd
+      - href: long-content.qmd
+      - href: special-characters.qmd
+      - href: missing-assets.qmd
+      - href: native-only.qmd
+      - href: slides.qmd
+    right:
+      - text: "← Project site"
+        href: ../../index.html
+        aria-label: "Back to the project website"
+
+brand: false
+
+filters:
+  - footer
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+
+page:
+  footer:
+    row-1:
+      column-1:
+        title: Site footer
+        text: Default footer for pages that do not override it.

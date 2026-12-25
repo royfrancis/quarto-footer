@@ -1,0 +1,11 @@
+---
+title: "Only custom HTML"
+page:
+  footer:
+    html-before: |
+      <div class="quarto-footer-container" style="padding-block:2rem;text-align:center">
+        A footer with no rows or columns, made only of custom HTML.
+      </div>
+---
+
+A footer with just `html-before`; no rows.

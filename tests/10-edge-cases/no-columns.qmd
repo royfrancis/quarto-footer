@@ -1,0 +1,9 @@
+---
+title: "Rows without columns"
+page:
+  footer:
+    row-1:
+      title: not a column
+---
+
+A row with no `column-N` keys renders nothing.

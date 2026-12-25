@@ -1,0 +1,47 @@
+---
+title: "5 rows"
+page:
+  footer:
+    row-1:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.01)", dark: "rgba(255,255,255,0.01)" }
+      column-1:
+        text: "Row 1"
+      column-2:
+        align: right
+        text: "Row 1, column 2"
+    row-2:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.02)", dark: "rgba(255,255,255,0.02)" }
+      column-1:
+        text: "Row 2"
+      column-2:
+        align: right
+        text: "Row 2, column 2"
+    row-3:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.03)", dark: "rgba(255,255,255,0.03)" }
+      column-1:
+        text: "Row 3"
+      column-2:
+        align: right
+        text: "Row 3, column 2"
+    row-4:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.04)", dark: "rgba(255,255,255,0.04)" }
+      column-1:
+        text: "Row 4"
+      column-2:
+        align: right
+        text: "Row 4, column 2"
+    row-5:
+      padding: 1rem 0
+      background: { light: "rgba(0,0,0,0.05)", dark: "rgba(255,255,255,0.05)" }
+      column-1:
+        text: "Row 5"
+      column-2:
+        align: right
+        text: "Row 5, column 2"
+---
+
+Any number of rows is supported.

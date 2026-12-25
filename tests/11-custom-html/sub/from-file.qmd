@@ -1,0 +1,14 @@
+---
+title: "HTML from a file (subdirectory)"
+page:
+  footer:
+    html-after:
+      file: snippet.html
+    row-1:
+      column-1:
+        title: Column HTML from a file
+        html:
+          file: snippet.html
+---
+
+Same as `from-file`, from a page in a subdirectory.

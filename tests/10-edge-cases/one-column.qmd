@@ -1,0 +1,11 @@
+---
+title: "One column"
+page:
+  footer:
+    row-1:
+      column-1:
+        title: Only column
+        text: A single column spans the full row.
+---
+
+One row, one column.

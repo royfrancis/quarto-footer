@@ -1,0 +1,87 @@
+project:
+  type: website
+
+website:
+  title: "03-links-socials"
+  navbar:
+    left:
+      - href: index.qmd
+      - href: about.qmd
+      - href: sub/page.qmd
+    right:
+      - text: "← Project site"
+        href: ../../index.html
+        aria-label: "Back to the project website"
+
+brand: false
+
+filters:
+  - footer
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    include-in-header:
+      - text: |
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+page:
+  footer:
+    row-1:
+      widths: "3 2 2 2"
+      column-1:
+        image: { src: logo.svg, dark: logo-dark.svg, alt: Logo }
+        brand: "Brand"
+        image-href: index.qmd
+        text: "Text with **markdown**, *emphasis* and a [link](https://example.com)."
+        socials-style: circle
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+          - { icon: mastodon, href: "https://mastodon.social", label: Mastodon }
+          - { icon: linkedin, href: "https://linkedin.com", label: LinkedIn }
+          - { icon: youtube, href: "https://youtube.com", label: YouTube }
+          - { icon: rss, href: "https://example.com/feed.xml", label: RSS }
+      column-2:
+        title: Text links
+        links:
+          - Plain text, no link
+          - { text: With href, href: "https://example.com" }
+          - { text: Opens in new tab, href: "https://example.com", target: _blank }
+          - { text: Internal page, href: about.qmd }
+          - { text: With badge, href: "https://example.com", badge: New }
+      column-3:
+        title: Bootstrap icons
+        links:
+          - { text: GitHub, icon: github, href: "https://github.com" }
+          - { text: Email, icon: envelope, href: "mailto:hello@example.com" }
+          - { text: Docs, icon: book, href: "https://example.com/docs" }
+      column-4:
+        title: FontAwesome + images
+        links:
+          - { text: Mastodon (fa-brands), icon: "fa-brands fa-mastodon", href: "https://mastodon.social" }
+          - { text: Heart (fa-solid), icon: "fa-solid fa-heart", href: "https://example.com" }
+          - { text: Image link, image: logo.svg, href: "https://example.com" }
+    row-2:
+      border-top: { width: 1, color: { light: "#ced4da", dark: "#495057" } }
+      padding: 1.5rem 0
+      widths: "1 1 1"
+      column-1:
+        text: "Socials: plain"
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+          - { icon: twitter-x, href: "https://x.com", label: X }
+      column-2:
+        align: center
+        text: "Socials: square, centered"
+        socials-style: square
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+          - { icon: twitter-x, href: "https://x.com", label: X }
+      column-3:
+        align: right
+        text: "Badges, right aligned"
+        badges:
+          - { text: "All systems operational", href: "https://example.com/status", dot: "#16a34a" }
+          - { text: "Beta", icon: stars }

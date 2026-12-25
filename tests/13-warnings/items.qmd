@@ -1,0 +1,17 @@
+---
+title: Items
+page:
+  footer:
+    border-top: { widht: 3 }
+    row-1:
+      column-1:
+        image: { scr: logo.svg }
+        links:
+          - { text: Link, url: "https://example.com" }
+        badges:
+          - { text: Badge, colour: green }
+        socials:
+          - { icon: github, link: "https://example.com" }
+---
+
+One misspelled option in the border, the logo, the link, the badge and the social icon. The link and the badge are shown as text. The logo, the border and the social icon are not shown.

@@ -1,0 +1,10 @@
+---
+title: 08-newsletter
+---
+
+Footer of a newsletter: own colors for light and dark mode, round social icons and a divider above the last row. Column titles are written in capitals in the YAML.
+
+Pages in this test site:
+
+- [About](about.qmd): Link target.
+- [Subdirectory page](sub/page.qmd): Check logo and links from a subdirectory.

@@ -1,0 +1,5 @@
+---
+title: "About (site footer)"
+---
+
+Inherits the site footer.

@@ -1,0 +1,18 @@
+---
+title: 10-edge-cases
+---
+
+Edge cases: odd inputs, non-HTML formats and disabled footers.
+
+Pages in this test site:
+
+- [One column](one-column.qmd): One row, one column.
+- [Eight columns](eight-columns.qmd): More than six columns still render (CSS grid), just narrower.
+- [Empty config](empty-config.qmd): `page: footer: {}` renders no footer and no errors.
+- [Rows without columns](no-columns.qmd): A row with no `column-N` keys renders nothing, and gives a warning about `title`.
+- [Unsafe values](unsafe-values.qmd): Rendering must succeed, the page must stay visible, and a warning is logged for rejected CSS values.
+- [Long content](long-content.qmd): Text must wrap or clip inside its column without causing horizontal page scroll.
+- [Special characters](special-characters.qmd): Two hyphens stay in links, colors and HTML.
+- [Missing assets](missing-assets.qmd): Missing image and link targets should not break rendering.
+- [Native footer only](native-only.qmd): Only the native `page-footer` is shown.
+- [Slides (revealjs)](slides.qmd): No footer on the slides.

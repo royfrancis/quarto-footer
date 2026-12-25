@@ -1,0 +1,7 @@
+project:
+  name: Shortcode Demo
+  tagline: Values come from _variables.yml
+  repo: "https://github.com/royfrancis/quarto-footer"
+labels:
+  links: Resources
+  repo: Source code

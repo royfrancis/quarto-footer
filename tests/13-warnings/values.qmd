@@ -1,0 +1,21 @@
+---
+title: Values
+page:
+  footer:
+    breakpoint: large
+    container: full
+    row-1:
+      align: centre
+      column-1:
+        valign: middle
+        text: Defaults are used
+        links-layout: row
+        links:
+          - { text: One, href: "https://example.com" }
+          - { text: Two, href: "https://example.com" }
+        socials-style: round
+        socials:
+          - { icon: github, href: "https://github.com", label: GitHub }
+---
+
+Values that are not possible for `breakpoint`, `container`, `align`, `valign`, `links-layout` and `socials-style`. The defaults are used: left aligned, links below each other and plain icons.

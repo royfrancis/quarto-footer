@@ -1,0 +1,16 @@
+---
+title: 11-custom-html
+---
+
+Custom HTML at the footer, row, column and item level, from strings or files.
+
+Pages in this test site:
+
+- [Footer level](footer-level.qmd): `html-before` and `html-after` on the footer.
+- [Row level](row-level.qmd): `html-before` and `html-after` on a row, inside the row's background band.
+- [Column level](column-level.qmd): `html-before`, `html` and `html-after` on a column, and columns that consist only of custom HTML.
+- [Link and social items](item-level.qmd): `html` on link items and social items (custom icon or content).
+- [HTML from a file](from-file.qmd): `html: { file: snippet.html }` reads the HTML from a file in the project.
+- [HTML from a file (subdirectory)](sub/from-file.qmd): Same as `from-file`, from a page in a subdirectory.
+- [Style and script](style-script.qmd): Custom HTML may contain `<style>` and `<script>`; it is injected as is.
+- [Only custom HTML](only-html.qmd): A footer with just `html-before`; no rows.

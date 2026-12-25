@@ -1,0 +1,13 @@
+---
+title: Row options
+page:
+  footer:
+    row-1:
+      backgroud: red
+      column-1:
+        text: First column
+      column2:
+        text: Not shown
+---
+
+`backgroud` and `column2` are not options. Only the first column is shown.

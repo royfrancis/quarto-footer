@@ -1,0 +1,5 @@
+---
+title: "Subdirectory page"
+---
+
+Check logo and links from a subdirectory.

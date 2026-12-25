@@ -1,0 +1,16 @@
+---
+title: "Long content"
+page:
+  footer:
+    row-1:
+      column-1:
+        title: Very long unbreakable content
+        text: "Supercalifragilisticexpialidocious_Supercalifragilisticexpialidocious_Supercalifragilisticexpialidocious_Supercalifragilisticexpialidocious"
+        links:
+          - { text: "A link with a really long label that should wrap onto multiple lines rather than overflowing the column or the page", href: "https://example.com" }
+      column-2:
+        title: Short
+        text: Short text.
+---
+
+Text must wrap or clip inside its column without causing horizontal page scroll.

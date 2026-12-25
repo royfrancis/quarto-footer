@@ -1,0 +1,10 @@
+---
+title: 03-links-socials
+---
+
+Text links, Bootstrap + FontAwesome icons, image links, socials, badges and a logo. FontAwesome CSS is loaded from a CDN in this site only (the extension does not bundle it).
+
+Pages in this test site:
+
+- [About](about.qmd): Internal link target.
+- [Subdirectory page](sub/page.qmd): Footer image and link paths must still resolve from here.

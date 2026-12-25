@@ -1,0 +1,13 @@
+---
+title: "Missing assets"
+page:
+  footer:
+    row-1:
+      column-1:
+        image: does-not-exist.png
+        text: Image file is missing; the page must still render.
+        links:
+          - { text: Link to a missing page, href: nope.qmd }
+---
+
+Missing image and link targets should not break rendering.

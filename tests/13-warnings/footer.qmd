@@ -1,0 +1,11 @@
+---
+title: Footer options
+page:
+  footer:
+    colour: red
+    row1:
+      column-1:
+        text: Not shown
+---
+
+`colour` and `row1` are not options. No footer, because no row is left.

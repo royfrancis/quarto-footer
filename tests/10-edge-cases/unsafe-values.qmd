@@ -1,0 +1,21 @@
+---
+title: "Unsafe values"
+page:
+  footer:
+    background: "red; } body { display: none } .x {"
+    color: "url(https://evil.example/x.png)"
+    border-top: { width: "1px; background: red", color: "expression(alert(1))" }
+    row-1:
+      widths: ["1fr; color: red", "2", "javascript:alert(1)"]
+      column-1:
+        title: "Unsafe CSS values are ignored with a warning"
+        text: "<b>raw HTML</b> in text is passed through by Pandoc"
+        links:
+          - { text: "javascript: href dropped", href: "javascript:alert(1)" }
+      column-2:
+        title: Second
+      column-3:
+        title: Third
+---
+
+Rendering must succeed, the page must stay visible, and a warning is logged for rejected CSS values.

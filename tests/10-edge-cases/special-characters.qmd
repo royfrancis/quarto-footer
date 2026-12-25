@@ -1,0 +1,19 @@
+---
+title: "Special characters"
+page:
+  footer:
+    border-top: { width: 4, color: "var(--bs-danger)" }
+    link-color: "var(--bs-link-color)"
+    row-1:
+      column-1:
+        title: "R&D <Å> \"quoted\""
+        text: "A -- B, it's & <b>bold</b>, [link with --](https://example.com/f--g) and [link with –](https://example.com/h–i)"
+        links:
+          - { text: "Link with --", href: "https://example.com/a--b---c?x=1&y='2'" }
+        socials:
+          - { icon: github, href: "https://example.com/d--e", label: "Label \"quoted\"" }
+      column-2:
+        html: '`<span data-x="a--b">HTML with --</span>`{=html}'
+---
+
+The border is red and the link has the link color of the theme. Two hyphens stay in links, colors and HTML. In text they become a dash.

@@ -1,0 +1,12 @@
+---
+title: 07-page-overrides
+---
+
+Site-level footer, per-page overrides and `footer: false`. The native `page-footer` below should render under our footer.
+
+Pages in this test site:
+
+- [About (site footer)](about.qmd): Inherits the site footer.
+- [Footer disabled](disabled.qmd): `page: footer: false` removes our footer here; only the native page-footer remains.
+- [Page override replaces](override.qmd): A `page: footer:` in front matter replaces the site-level footer entirely (no merging). Only column-1 exists here, so the site's column-2 is gone.
+- [Subdirectory page](sub/page.qmd): Footer links to Home/About and images must resolve from a subdirectory.

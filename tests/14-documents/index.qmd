@@ -1,0 +1,18 @@
+---
+title: 14-documents
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+---
+
+Documents that are not part of a website. On short pages, the footer is at the bottom of the window.
+
+- [Embedded resources](embed.html): One HTML file. The logo, the icon and the styles are inside it.
+- [No theme](theme-none.html): The footer has its columns. There are no icons, because they come with a theme.
+- [Minimal](minimal.html): Same as without a theme.
+- [Long page](long.html): The footer is below the text, and only visible at the end of the page.
+- [Dashboard](dashboard.html): The footer is below the dashboard.
+
+[← Project site](../../index.html)

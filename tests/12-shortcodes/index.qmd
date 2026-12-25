@@ -1,0 +1,12 @@
+---
+title: 12-shortcodes
+---
+
+Shortcodes inside the footer definition are resolved before the footer is rendered, so values can come from `_variables.yml`, `{{{< meta >}}}`, project shortcodes and extension shortcodes.
+
+Pages in this test site:
+
+- [Page-level footer](page-level.qmd): the same shortcodes in a page's own `page: footer:`, using that page's `meta` values.
+- [Nested page](sub/nested.qmd): shortcodes from a subdirectory.
+
+Check the footer: the brand, tagline, page title, year, link labels and URLs must all be real values. No `{{<` text and no empty gaps should remain.

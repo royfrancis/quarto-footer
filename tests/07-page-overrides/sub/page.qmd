@@ -1,0 +1,5 @@
+---
+title: "Subdirectory page"
+---
+
+Footer links to Home/About and images must resolve from a subdirectory.
