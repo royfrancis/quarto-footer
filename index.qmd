@@ -1,6 +1,6 @@
 ---
 title: quarto-footer
-subtitle: "Add a footer with rows and columns to Quarto websites"
+subtitle: "Add a responsive footer to Quarto websites"
 format: html
 ---
 

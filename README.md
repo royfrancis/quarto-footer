@@ -1,6 +1,6 @@
 # quarto-footer [![deploy](https://github.com/royfrancis/quarto-footer/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-footer/actions/workflows/main.yml)
 
-A Quarto extension to add a footer with rows and columns to HTML documents and websites
+A Quarto extension to add a professional responsive footer to websites
 
 ![](preview.webp)
 
